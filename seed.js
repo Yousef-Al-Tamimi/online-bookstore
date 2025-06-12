@@ -7,7 +7,7 @@ const MONGO_URI = 'mongodb://localhost:27017/mybookstore';
 
 const ADMIN_EMAIL = 'admin@bookstore.test';
 const ADMIN_PASSWORD = 'admin123'; 
-const ADMIN_NAME = 'Admin User';
+const ADMIN_NAME = 'Admin';
 
 function seedAdmin() {
   mongoose.connect(MONGO_URI)
