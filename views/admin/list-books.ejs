@@ -1,0 +1,45 @@
+<%- include('../partials/head.ejs') %>
+<%- include('../partials/nav.ejs') %>
+
+<% if (books.length > 0) { %>
+    <div class="row">
+        <% for (let book of books) { %>
+            <div class="col-md-4">
+                
+                <div class="d-flex flex-column align-items-center text-center p-3">
+                    <div style="position: relative; width: 200px; height: 280px; margin-bottom: 20px; transform-style: preserve-3d; transform: perspective(1000px) rotateY(-15deg); transition: transform 0.5s ease;"
+                         onmouseover="this.style.transform='perspective(1000px) rotateY(0deg)'" 
+                         onmouseout="this.style.transform='perspective(1000px) rotateY(-15deg)'">
+
+                       
+                        <div style="position: absolute; width: 100%; height: 100%; border-radius: 2px 5px 5px 2px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); background-size: cover; background-position: center; background-image: url('<%= book.imageUrl %>');"></div>
+                        
+                       
+                        <div style="position: absolute; left: 0; top: 5px; width: 98%; height: calc(100% - 10px); background: #fff; transform: translateZ(-20px) translateX(-1px); box-shadow: 0 4px 8px rgba(0,0,0,0.1);"></div>
+                        
+                        
+                        <div style="position: absolute; top: 0; left: 0; width: 20px; height: 100%; background: #333; transform-origin: left; transform: rotateY(-90deg);"></div>
+                    </div>
+
+                    
+                    <div style="width: 200px;">
+                        <h5 style="margin-bottom: 0.5rem; font-weight: bold;"><%= book.title %></h5>
+                        
+                        <div class="mt-2">
+                            <a href="/admin/edit-book/<%= book._id %>" class="btn btn-sm btn-primary">Edit</a>
+                            <form action="/admin/delete-book" method="POST" class="d-inline">
+                                <input type="hidden" value="<%= book._id %>" name="bookId">
+                                <button class="btn btn-sm btn-danger" type="submit">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <% } %>
+    </div>
+<% } else { %>
+    <h1>No Books Found</h1>
+    <p>You have not added any books yet. <a href="/admin/add-book">Add one now!</a></p>
+<% } %>
+
+<%- include('../partials/footer.ejs') %>

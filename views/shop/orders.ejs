@@ -1,0 +1,42 @@
+<%- include('../partials/head.ejs') %>
+<%- include('../partials/nav.ejs') %>
+
+<h2>Your Orders</h2>
+
+<% if (orders.length <= 0) { %>
+    <h1>You have no orders yet!</h1>
+    <a href="/books">Start shopping now!</a>
+<% } else { %>
+    <ul class="list-group">
+        <% orders.forEach(order => { %>
+            <li class="list-group-item mb-4 shadow-sm">
+                
+                <div class="d-flex w-100 justify-content-between border-bottom pb-2 mb-2">
+                    <h5 class="mb-1">Order ID: #<%= order._id %></h5>
+                    <small>Placed on: <%= new Date(order.createdAt).toLocaleDateString() %></small>
+                </div>
+
+                <ul class="list-group list-group-flush">
+                    <% order.books.forEach(p => { %>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            
+                            <div class="d-flex align-items-center">
+                                <img src="<%= p.book.imageUrl %>" alt="<%= p.book.title %>" style="width: 50px; height: 75px; object-fit: cover; margin-right: 15px;">
+                                <div>
+                                    <strong><%= p.book.title %></strong>
+                                    <small class="text-muted d-block">Quantity: <%= p.quantity %></small>
+                                </div>
+                            </div>
+
+                            <span class="fw-bold">$<%= (p.book.price * p.quantity).toFixed(2) %></span>
+
+                        </li>
+                    <% }); %>
+                </ul>
+
+            </li>
+        <% }); %>
+    </ul>
+<% } %>
+
+<%- include('../partials/footer.ejs') %>

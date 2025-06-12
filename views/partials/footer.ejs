@@ -1,0 +1,57 @@
+</main>
+
+<footer class="bg-dark text-white pt-5 pb-4 mt-5">
+
+    <div class="container text-center text-md-start">
+        <div class="row text-center text-md-start">
+
+            <div class="col-md-3 col-lg-3 col-xl-3 mx-auto mt-3">
+                <h5 class="text-uppercase mb-4 fw-bold text-primary">Chapter One</h5>
+                <p>
+                    Your favorite online destination for discovering new worlds. We are passionate about bringing the best books to readers everywhere.
+                </p>
+            </div>
+
+            <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
+                <h5 class="text-uppercase mb-4 fw-bold text-primary">Quick Links</h5>
+                <p><a href="/books" class="text-white" style="text-decoration: none;">All Books</a></p>
+                <p><a href="/cart" class="text-white" style="text-decoration: none;">Your Cart</a></p>
+                <p><a href="/orders" class="text-white" style="text-decoration: none;">My Orders</a></p>
+                <% if (isAdmin) { %>
+                    <p><a href="/admin/list-books" class="text-white" style="text-decoration: none;">Admin Panel</a></p>
+                <% } %>
+            </div>
+
+            <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mt-3">
+                <h5 class="text-uppercase mb-4 fw-bold text-primary">Follow Us</h5>
+                
+                <p><i class="fas fa-home me-3"></i> Amman, Jordan</p>
+                <p><i class="fas fa-envelope me-3"></i> 202311763@uopstd.edu.jo</p>
+                <p><i class="fas fa-phone me-3"></i> +962 77 6666 500</p>
+                <p><i class="fas fa-laptop-code"></i> Devolped by Yousef Al-Tamimi</p>
+
+                <div class="text-center text-md-start mt-4">
+                    <a href="https://www.facebook.com/yousef.altamimi.714?locale=ar_AR" class="btn btn-primary btn-floating m-1" role="button"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/t_a_mim_i/" class="btn btn-primary btn-floating m-1" role="button"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <hr class="mb-4">
+
+        <div class="text-center mb-2">
+            <p>
+                Copyright &copy; 2025 All rights reserved by:
+                <a href="#" style="text-decoration: none;">
+                    <strong class="text-primary">UOP</strong>
+                </a>
+            </p>
+        </div>
+    </div>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

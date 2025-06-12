@@ -1,0 +1,37 @@
+<%- include('partials/head') %>
+<%- include('partials/nav') %>
+
+<div class="container mt-5" style="max-width: 500px;">
+  <h2>Login</h2>
+  <% if (error) { %><div class="alert alert-danger"><%= error %></div><% } %>
+  <% if (error_msg) { %><div class="alert alert-danger"><%= error_msg %></div><% } %>
+  <% if (success_msg) { %><div class="alert alert-success"><%= success_msg %></div><% } %>
+
+  <form action="/auth/login" method="POST">
+    <div class="mb-3">
+      <label for="username" class="form-label">Username</label>
+      <input
+        type="text"
+        class="form-control"
+        id="username"
+        name="username"
+        placeholder="Enter username"
+        required
+      />
+    </div>
+    <div class="mb-3">
+      <label for="password" class="form-label">Password</label>
+      <input
+        type="password"
+        class="form-control"
+        id="password"
+        name="password"
+        placeholder="Enter password"
+        required
+      />
+    </div>
+    <button type="submit" class="btn btn-primary">Login</button>
+  </form>
+</div>
+
+<%- include('partials/footer') %>

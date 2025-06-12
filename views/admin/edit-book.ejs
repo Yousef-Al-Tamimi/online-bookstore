@@ -1,0 +1,40 @@
+<%- include('../partials/head.ejs') %>
+<%- include('../partials/nav.ejs') %>
+
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-body">
+                <h3 class="card-title"><%= editing ? 'Edit Book' : 'Add a New Book' %></h3>
+                <form action="<%= editing ? '/admin/edit-book' : '/admin/add-book' %>" method="POST">
+                    <% if (editing) { %>
+                        <input type="hidden" name="bookId" value="<%= book._id %>">
+                    <% } %>
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Title</label>
+                        <input type="text" name="title" id="title" class="form-control" value="<%= editing ? book.title : '' %>" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="author" class="form-label">Author</label>
+                        <input type="text" name="author" id="author" class="form-control" value="<%= editing ? book.author : '' %>" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="price" class="form-label">Price</label>
+                        <input type="number" name="price" id="price" step="0.01" class="form-control" value="<%= editing ? book.price : '' %>" required>
+                    </div>
+                     <div class="mb-3">
+                        <label for="imageUrl" class="form-label">Image URL</label>
+                        <input type="url" name="imageUrl" id="imageUrl" class="form-control" value="<%= editing ? book.imageUrl : '' %>" required>
+                    </div>
+                     <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea name="description" id="description" rows="5" class="form-control" required><%= editing ? book.description : '' %></textarea>
+                    </div>
+                    <button class="btn btn-primary" type="submit"><%= editing ? 'Update Book' : 'Add Book' %></button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer.ejs') %>
