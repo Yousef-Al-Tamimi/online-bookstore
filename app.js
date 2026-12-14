@@ -9,7 +9,7 @@ const User = require('./models/user');
 
 const app = express();
 
-const MONGO_URI = 'mongodb://localhost:27017/mybookstore'; 
+const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/mybookstore';
 mongoose
   .connect(MONGO_URI)
   .then(() => {
@@ -31,7 +31,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.use(
   session({
-    secret: 'dev-only-secret', 
+    secret: process.env.SESSION_SECRET || 'dev-only-secret',
     resave: false,
     saveUninitialized: false,
     store: sessionStore 
